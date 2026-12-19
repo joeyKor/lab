@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>지구과학 연구실 · 지질·대기·해양</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="lab-bg earth-bg" aria-hidden="true"></div>
+
+  <section class="screen active subject-screen">
+    <header class="hud-bar">
+      <div class="hud-left">
+        <a href="index.html#hub" class="btn-outline" style="text-decoration:none">← 연구실 로비</a>
+        <div class="lab-brand" style="color:#38bdf8">
+          <span class="hex-mini" style="background:rgba(56,189,248,0.16);border-color:rgba(56,189,248,0.42)">🌍</span>
+          <span class="brand-text">EARTH LAB</span>
+        </div>
+        <div class="researcher-pill" title="접속한 연구원">
+          <div class="hud-avatar" id="hud-avatar">👤</div>
+          <div class="hud-profile-text">
+            <div class="hud-name-row">
+              <span id="hud-name" class="hud-name">게스트</span>
+              <span id="hud-age" class="hud-age"></span>
+            </div>
+            <div class="hud-id-row">
+              <span class="label">QR</span>
+              <span id="current-lab-id" class="value">-</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill">
+          <span class="stat-label">학습 완료</span>
+          <span class="stat-value"><span id="done-count">0</span> / <span id="total-count">0</span></span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-logout" class="btn-logout" type="button">🚪 로그아웃</button>
+      </div>
+    </header>
+
+    <main class="subject-main">
+      <section class="panel subject-hero hero-earth">
+        <div>
+          <span class="subject-badge badge-earth">지질 · 판구조 · 암석 · 대기 · 해양</span>
+          <h1>🌍 지구과학 연구실</h1>
+          <p>지구 내부와 판 구조론, 암석의 순환, 지진파, 태풍과 대기 현상, 해수와 기후 변화의 핵심 원리를 정리했습니다.</p>
+        </div>
+        <div class="subject-search-box">
+          <input id="subject-search" type="search" placeholder="개념·키워드 검색 (예: 판구조, 태풍, 반감기)" />
+        </div>
+      </section>
+
+      <section class="panel math-filter-panel">
+        <div id="topic-pills" class="grade-pills"></div>
+      </section>
+
+      <section id="items-grid" class="formula-grid" aria-live="polite"></section>
+      <div id="empty-state" class="panel math-empty hidden">
+        검색 조건에 맞는 항목이 없습니다. 다른 키워드나 분야를 선택해 보세요.
+      </div>
+    </main>
+  </section>
+
+  <script src="session.js"></script>
+  <script src="earth-data.js"></script>
+  <script src="earth.js"></script>
+</body>
+</html>

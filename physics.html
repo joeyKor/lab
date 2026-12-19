@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>물리 연구실 · 핵심 공식과 원리</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="lab-bg physics-bg" aria-hidden="true"></div>
+
+  <section class="screen active subject-screen">
+    <header class="hud-bar">
+      <div class="hud-left">
+        <a href="index.html#hub" class="btn-outline" style="text-decoration:none">← 연구실 로비</a>
+        <div class="lab-brand" style="color:#fb923c">
+          <span class="hex-mini" style="background:rgba(251,146,60,0.16);border-color:rgba(251,146,60,0.42)">⚛</span>
+          <span class="brand-text">PHYSICS LAB</span>
+        </div>
+        <div class="researcher-pill" title="접속한 연구원">
+          <div class="hud-avatar" id="hud-avatar">👤</div>
+          <div class="hud-profile-text">
+            <div class="hud-name-row">
+              <span id="hud-name" class="hud-name">게스트</span>
+              <span id="hud-age" class="hud-age"></span>
+            </div>
+            <div class="hud-id-row">
+              <span class="label">QR</span>
+              <span id="current-lab-id" class="value">-</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill">
+          <span class="stat-label">학습 완료</span>
+          <span class="stat-value"><span id="done-count">0</span> / <span id="total-count">0</span></span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-logout" class="btn-logout" type="button">🚪 로그아웃</button>
+      </div>
+    </header>
+
+    <main class="subject-main">
+      <section class="panel subject-hero hero-physics">
+        <div>
+          <span class="subject-badge badge-physics">역학 · 에너지 · 전자기 · 파동 · 현대 물리</span>
+          <h1>⚛ 물리 연구실</h1>
+          <p>힘과 운동, 에너지, 전기·자기, 빛의 굴절, 양자·상대론까지 핵심 물리 공식과 생활 속 원리를 정리했습니다.</p>
+        </div>
+        <div class="subject-search-box">
+          <input id="subject-search" type="search" placeholder="공식명·개념·기호 검색 (예: 옴, 뉴턴, E=mc²)" />
+        </div>
+      </section>
+
+      <section class="panel math-filter-panel">
+        <div id="topic-pills" class="grade-pills"></div>
+      </section>
+
+      <section id="items-grid" class="formula-grid" aria-live="polite"></section>
+      <div id="empty-state" class="panel math-empty hidden">
+        검색 조건에 맞는 공식이 없습니다. 다른 키워드나 분야를 선택해 보세요.
+      </div>
+    </main>
+  </section>
+
+  <script src="session.js"></script>
+  <script src="physics-data.js"></script>
+  <script src="physics.js"></script>
+</body>
+</html>

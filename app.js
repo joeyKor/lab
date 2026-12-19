@@ -51,6 +51,10 @@
   const bannerChemCount = document.getElementById("banner-chem-count");
   const hubChemCount = document.getElementById("hub-chem-count");
   const hubMathCount = document.getElementById("hub-math-count");
+  const hubPhysicsCount = document.getElementById("hub-physics-count");
+  const hubAstroCount = document.getElementById("hub-astro-count");
+  const hubBioCount = document.getElementById("hub-bio-count");
+  const hubEarthCount = document.getElementById("hub-earth-count");
   const toastEl = document.getElementById("toast");
 
   const btnEditProfile = document.getElementById("btn-edit-profile");
@@ -256,9 +260,17 @@
 
     const chemCount = LabSession.loadChemLog(id).length;
     const mathCount = LabSession.loadMathDone(id).length;
+    const physicsCount = LabSession.loadPhysicsDone(id).length;
+    const astroCount = LabSession.loadAstroDone(id).length;
+    const bioCount = LabSession.loadBioDone(id).length;
+    const earthCount = LabSession.loadEarthDone(id).length;
     bannerChemCount.textContent = `${chemCount}건`;
     hubChemCount.textContent = chemCount;
     if (hubMathCount) hubMathCount.textContent = mathCount;
+    if (hubPhysicsCount) hubPhysicsCount.textContent = physicsCount;
+    if (hubAstroCount) hubAstroCount.textContent = astroCount;
+    if (hubBioCount) hubBioCount.textContent = bioCount;
+    if (hubEarthCount) hubEarthCount.textContent = earthCount;
   }
 
   function enterHub(rawId, profileOverride = null) {
@@ -417,13 +429,12 @@
   const SECTOR_PAGES = {
     chemistry: "chemistry.html",
     math: "math.html",
+    physics: "physics.html",
+    astronomy: "astronomy.html",
+    biology: "biology.html",
+    earth: "earth.html",
   };
-  const SECTOR_NAMES = {
-    physics: "물리 연구실",
-    astronomy: "천문학 연구실",
-    biology: "생명과학 연구실",
-    earth: "지구과학 연구실",
-  };
+  const SECTOR_NAMES = {};
 
   document.querySelectorAll(".sector-card").forEach((card) => {
     card.addEventListener("click", () => {

@@ -6,6 +6,10 @@
   const STORAGE_ACTIVE = "synthlab_active_id_v1";
   const STORAGE_CHEM_PREFIX = "synthlab_log_v1_";
   const STORAGE_MATH_PREFIX = "synthlab_math_done_v1_";
+  const STORAGE_ASTRO_PREFIX = "synthlab_astro_done_v1_";
+  const STORAGE_PHYSICS_PREFIX = "synthlab_physics_done_v1_";
+  const STORAGE_BIO_PREFIX = "synthlab_bio_done_v1_";
+  const STORAGE_EARTH_PREFIX = "synthlab_earth_done_v1_";
 
   function loadMembers() {
     try {
@@ -96,6 +100,45 @@
     localStorage.setItem(STORAGE_MATH_PREFIX + id, JSON.stringify(list));
   }
 
+  function loadAstroDone(id) {
+    if (!id) return [];
+    try {
+      const raw = localStorage.getItem(STORAGE_ASTRO_PREFIX + id);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveAstroDone(id, list) {
+    if (!id) return;
+    localStorage.setItem(STORAGE_ASTRO_PREFIX + id, JSON.stringify(list));
+  }
+
+  function makeListStore(prefix) {
+    return {
+      load(id) {
+        if (!id) return [];
+        try {
+          const raw = localStorage.getItem(prefix + id);
+          const arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch {
+          return [];
+        }
+      },
+      save(id, list) {
+        if (!id) return;
+        localStorage.setItem(prefix + id, JSON.stringify(list));
+      },
+    };
+  }
+
+  const physicsStore = makeListStore(STORAGE_PHYSICS_PREFIX);
+  const bioStore = makeListStore(STORAGE_BIO_PREFIX);
+  const earthStore = makeListStore(STORAGE_EARTH_PREFIX);
+
   function calcAgeFromBirth(birthStr) {
     if (!birthStr) return null;
     const birth = new Date(birthStr + "T00:00:00");
@@ -159,6 +202,14 @@
     saveChemLog,
     loadMathDone,
     saveMathDone,
+    loadAstroDone,
+    saveAstroDone,
+    loadPhysicsDone: physicsStore.load,
+    savePhysicsDone: physicsStore.save,
+    loadBioDone: bioStore.load,
+    saveBioDone: bioStore.save,
+    loadEarthDone: earthStore.load,
+    saveEarthDone: earthStore.save,
     calcAgeFromBirth,
     formatMemberAge,
     escapeHtml,
